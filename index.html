@@ -82,6 +82,19 @@ svg text{font-family:var(--display)}
 .todo input:checked ~ span{color:var(--soft)}
 .todo small{display:block;font-size:12.5px;color:#7F93AC}
 
+
+/* clientes */
+#sCli .band{position:absolute;width:560px}
+#sCli .band h4{margin:0 0 8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:700;display:flex;align-items:center;gap:8px}
+#sCli .band h4:after{content:"";flex:1;height:1px;background:rgba(60,181,208,.3)}
+#sCli .row{display:flex;gap:10px}
+#sCli .cl{width:132px}
+#sCli .lg{height:58px;border-radius:10px;background:#fff;display:grid;place-items:center;padding:6px 10px}
+#sCli .lg.dk{background:#0F1113;border:1px solid rgba(255,255,255,.12)}
+#sCli .lg img{max-width:100%;max-height:44px;object-fit:contain}
+#sCli .lg .mono{font-weight:900;font-size:20px;color:#fff;letter-spacing:.02em}
+#sCli .cl b{display:block;font-size:11.5px;margin-top:5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sCli .cl span{display:block;font-size:11px;color:var(--sun);font-weight:700}
 .hud{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06);z-index:9}
 .hud i{display:block;height:100%;background:var(--cyan);width:0;transition:width .3s}
 .pg{position:fixed;right:14px;bottom:10px;font:12px var(--display);color:rgba(255,255,255,.35);z-index:9}
@@ -139,6 +152,20 @@ svg text{font-family:var(--display)}
   <div class="foot"><span>Orbital Lab S.A.S · orbitallab.ai · Bogotá</span><span class="sp"></span><img src="assets/brand-proascol/logo-blanco-horizontal.png" alt=""></div>
 </section>
 
+
+<!-- ===================== 2b CLIENTES ===================== -->
+<section class="slide" id="sCli">
+  <div class="act">Acto I · Quiénes somos</div>
+  <h2 class="t" style="max-width:700px;font-size:34px" data-beat="0" data-anim="up">Más de 20 empresas ya operan con Orbital</h2>
+  <div style="position:absolute;right:72px;top:52px;display:flex;gap:34px;text-align:right" data-beat="0" data-anim="fade">
+    <div><div class="num" style="font-weight:900;font-size:40px;line-height:1"><span data-count="21">0</span></div><span style="font-size:11.5px;color:var(--soft)">clientes activos</span></div>
+    <div><div class="num" style="font-weight:900;font-size:40px;line-height:1"><span data-count="7">0</span></div><span style="font-size:11.5px;color:var(--soft)">industrias</span></div>
+    <div><div class="num" style="font-weight:900;font-size:40px;line-height:1;color:var(--sun)"><span data-count="10">0</span></div><span style="font-size:11.5px;color:var(--soft)">operan con REMO</span></div>
+  </div>
+  <div id="cliGrid"></div>
+  <p class="src">Clientes con proyecto, suscripción o servicio vigente a noviembre de 2026 (CRM Orbix y tenants de REMO en producción). Monogramas donde no hay logo oficial.</p>
+  <div class="foot"><img src="assets/brand-orbital/logo-horizontal-white.png" alt=""><span class="sp"></span><img src="assets/brand-proascol/logo-blanco-horizontal.png" alt=""></div>
+</section>
 <!-- ===================== 3 EQUIPO ===================== -->
 <section class="slide" id="s3">
   <div class="act">Acto I · Quiénes somos</div>
@@ -463,6 +490,21 @@ svg text{font-family:var(--display)}
 const NS='http://www.w3.org/2000/svg';
 function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;parent&&parent.appendChild(e);return e}
 
+
+/* ---- clientes ---- */
+(function(){const g=document.getElementById('cliGrid');const L='assets/clientes/';
+  const bands=[
+   ['Seguros y servicios financieros',72,150,1,[['Citi Summa','citisumma.png','Cobranza IA'],['PROASCOL','proascol.png','Diagnóstico',1],['Seguros USA','LA','Ventas IA',1]]],
+   ['Legal',72,280,1,[['Pérez & Pérez','perez.png','Agentes legales',1],['Montaña & Consultores','montana.png','Documental IA'],['Moncar Asesores','moncar.png','REMO']]],
+   ['Automotriz, industria y construcción',72,410,1,[['87 Autos','87autos.png','Superagente'],['Metecno','metecno.png','Supply chain'],['Interpanel','interpanel.png','Atlas'],['INS Arquitectura','ins.png','REMO',1]]],
+   ['Educación',72,540,1,[['U. Externado','externado.png','Academy IA']]],
+   ['Turismo y hospitalidad',650,150,2,[['Lodgerin','lodgerin.png','Email IA'],['Wonder Travel','wonder.png','Catálogo IA'],['Arena Suites · Flat119','arena.png','REMO']]],
+   ['Comercio y alimentos',650,280,2,[['Evergreen Store','evergreen.png','WhatsApp IA'],['A&A Brownies','AB','REMO',1],['Helena de Lombana','helena.png','REMO']]],
+   ['Belleza, deporte y servicios',650,410,2,[['John Navas Studio','johnnavas.png','REMO'],['Makeup Agency','MA','REMO',1],['Sublime Ultimate','SU','REMO',1],['NovaLegacy','NL','REMO',1]]]
+  ];
+  bands.forEach(b=>{const d=document.createElement('div');d.className='band';d.style.left=b[1]+'px';d.style.top=b[2]+'px';d.dataset.beat=b[3];d.dataset.anim='up';
+    d.innerHTML='<h4>'+b[0]+'</h4><div class="row">'+b[4].map(c=>{const img=c[1].endsWith('.png');return '<div class="cl"><div class="lg'+(c[3]?' dk':'')+'">'+(img?'<img src="'+L+c[1]+'" alt="">':'<span class="mono">'+c[1]+'</span>')+'</div><b>'+c[0]+'</b><span>'+c[2]+'</span></div>'}).join('')+'</div>';g.appendChild(d)});
+})();
 /* ---- 3 equipo: panal de dos equipos ---- */
 (function(){const s=document.getElementById('team');
   const hexPts=r=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-90);return (r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1)}).join(' ');
